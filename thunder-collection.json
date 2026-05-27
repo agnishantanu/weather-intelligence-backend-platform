@@ -1,0 +1,333 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Weather Intelligence Platform",
+  "dateExported": "2026-05-27T14:00:00.000Z",
+  "version": "1.1",
+  "folders": [
+    {
+      "_id": "f1-crud",
+      "name": "CRUD — Weather Records",
+      "containerId": "",
+      "created": "2026-05-27T14:00:00.000Z",
+      "sortNum": 10000
+    },
+    {
+      "_id": "f2-filter",
+      "name": "Filtering & Pagination",
+      "containerId": "",
+      "created": "2026-05-27T14:00:00.000Z",
+      "sortNum": 20000
+    },
+    {
+      "_id": "f3-export",
+      "name": "Export",
+      "containerId": "",
+      "created": "2026-05-27T14:00:00.000Z",
+      "sortNum": 30000
+    },
+    {
+      "_id": "f4-health",
+      "name": "Health & Docs",
+      "containerId": "",
+      "created": "2026-05-27T14:00:00.000Z",
+      "sortNum": 40000
+    }
+  ],
+  "requests": [
+    {
+      "_id": "r01-health",
+      "colId": "",
+      "containerId": "f4-health",
+      "name": "Health Check",
+      "url": "http://localhost:3000/health",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-05-27T14:00:00.000Z",
+      "modified": "2026-05-27T14:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": { "type": "none" },
+      "tests": []
+    },
+    {
+      "_id": "r02-create",
+      "colId": "",
+      "containerId": "f1-crud",
+      "name": "Create Weather Record",
+      "url": "http://localhost:3000/api/weather",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-05-27T14:00:00.000Z",
+      "modified": "2026-05-27T14:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"location\": \"Mumbai\",\n  \"startDate\": \"2026-05-27\",\n  \"endDate\": \"2026-05-29\"\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "r03-create-zip",
+      "colId": "",
+      "containerId": "f1-crud",
+      "name": "Create — ZIP Code",
+      "url": "http://localhost:3000/api/weather",
+      "method": "POST",
+      "sortNum": 11000,
+      "created": "2026-05-27T14:00:00.000Z",
+      "modified": "2026-05-27T14:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"location\": \"10001\",\n  \"startDate\": \"2026-05-27\",\n  \"endDate\": \"2026-05-28\"\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "r04-create-landmark",
+      "colId": "",
+      "containerId": "f1-crud",
+      "name": "Create — Landmark",
+      "url": "http://localhost:3000/api/weather",
+      "method": "POST",
+      "sortNum": 12000,
+      "created": "2026-05-27T14:00:00.000Z",
+      "modified": "2026-05-27T14:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"location\": \"Eiffel Tower\",\n  \"startDate\": \"2026-05-27\",\n  \"endDate\": \"2026-05-29\"\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "r05-create-coords",
+      "colId": "",
+      "containerId": "f1-crud",
+      "name": "Create — Coordinates",
+      "url": "http://localhost:3000/api/weather",
+      "method": "POST",
+      "sortNum": 13000,
+      "created": "2026-05-27T14:00:00.000Z",
+      "modified": "2026-05-27T14:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"location\": \"28.6139,77.2090\",\n  \"startDate\": \"2026-05-27\",\n  \"endDate\": \"2026-05-28\"\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "r06-get-all",
+      "colId": "",
+      "containerId": "f1-crud",
+      "name": "Get All Records",
+      "url": "http://localhost:3000/api/weather",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-05-27T14:00:00.000Z",
+      "modified": "2026-05-27T14:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": { "type": "none" },
+      "tests": []
+    },
+    {
+      "_id": "r07-get-by-id",
+      "colId": "",
+      "containerId": "f1-crud",
+      "name": "Get Record by ID",
+      "url": "http://localhost:3000/api/weather/{{recordId}}",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-05-27T14:00:00.000Z",
+      "modified": "2026-05-27T14:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": { "type": "none" },
+      "tests": []
+    },
+    {
+      "_id": "r08-update",
+      "colId": "",
+      "containerId": "f1-crud",
+      "name": "Update Record",
+      "url": "http://localhost:3000/api/weather/{{recordId}}",
+      "method": "PUT",
+      "sortNum": 40000,
+      "created": "2026-05-27T14:00:00.000Z",
+      "modified": "2026-05-27T14:00:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"location\": \"Delhi\",\n  \"startDate\": \"2026-05-28\",\n  \"endDate\": \"2026-05-30\"\n}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "r09-delete",
+      "colId": "",
+      "containerId": "f1-crud",
+      "name": "Delete Record",
+      "url": "http://localhost:3000/api/weather/{{recordId}}",
+      "method": "DELETE",
+      "sortNum": 50000,
+      "created": "2026-05-27T14:00:00.000Z",
+      "modified": "2026-05-27T14:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": { "type": "none" },
+      "tests": []
+    },
+    {
+      "_id": "r10-paginate",
+      "colId": "",
+      "containerId": "f2-filter",
+      "name": "Paginate — Page 1, Limit 5",
+      "url": "http://localhost:3000/api/weather?page=1&limit=5",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-05-27T14:00:00.000Z",
+      "modified": "2026-05-27T14:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": { "type": "none" },
+      "tests": []
+    },
+    {
+      "_id": "r11-filter-city",
+      "colId": "",
+      "containerId": "f2-filter",
+      "name": "Filter — City (Mumbai)",
+      "url": "http://localhost:3000/api/weather?city=Mumbai",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-05-27T14:00:00.000Z",
+      "modified": "2026-05-27T14:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": { "type": "none" },
+      "tests": []
+    },
+    {
+      "_id": "r12-filter-temp",
+      "colId": "",
+      "containerId": "f2-filter",
+      "name": "Filter — Temperature > 30°C",
+      "url": "http://localhost:3000/api/weather?temp_gt=30",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-05-27T14:00:00.000Z",
+      "modified": "2026-05-27T14:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": { "type": "none" },
+      "tests": []
+    },
+    {
+      "_id": "r13-filter-aqi",
+      "colId": "",
+      "containerId": "f2-filter",
+      "name": "Filter — AQI PM2.5 > 100",
+      "url": "http://localhost:3000/api/weather?aqi_gt=100",
+      "method": "GET",
+      "sortNum": 40000,
+      "created": "2026-05-27T14:00:00.000Z",
+      "modified": "2026-05-27T14:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": { "type": "none" },
+      "tests": []
+    },
+    {
+      "_id": "r14-filter-combo",
+      "colId": "",
+      "containerId": "f2-filter",
+      "name": "Filter — Combo (City + Temp + Pagination)",
+      "url": "http://localhost:3000/api/weather?city=Delhi&temp_gt=35&page=1&limit=5",
+      "method": "GET",
+      "sortNum": 50000,
+      "created": "2026-05-27T14:00:00.000Z",
+      "modified": "2026-05-27T14:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": { "type": "none" },
+      "tests": []
+    },
+    {
+      "_id": "r15-export-json",
+      "colId": "",
+      "containerId": "f3-export",
+      "name": "Export — JSON",
+      "url": "http://localhost:3000/api/export/json",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-05-27T14:00:00.000Z",
+      "modified": "2026-05-27T14:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": { "type": "none" },
+      "tests": []
+    },
+    {
+      "_id": "r16-export-csv",
+      "colId": "",
+      "containerId": "f3-export",
+      "name": "Export — CSV",
+      "url": "http://localhost:3000/api/export/csv",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-05-27T14:00:00.000Z",
+      "modified": "2026-05-27T14:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": { "type": "none" },
+      "tests": []
+    },
+    {
+      "_id": "r17-export-md",
+      "colId": "",
+      "containerId": "f3-export",
+      "name": "Export — Markdown",
+      "url": "http://localhost:3000/api/export/markdown",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-05-27T14:00:00.000Z",
+      "modified": "2026-05-27T14:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": { "type": "none" },
+      "tests": []
+    }
+  ]
+}
