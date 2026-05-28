@@ -49,4 +49,9 @@ const flush = () => {
   console.log('[Cache] FLUSHED');
 };
 
-module.exports = { get, set, invalidate, flush };
+/**
+ * Returns the number of cached keys.
+ */
+const getKeyCount = () => cache.keys().length;
+
+module.exports = { get, set, invalidate, flush, getKeyCount };

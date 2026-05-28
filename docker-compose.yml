@@ -1,0 +1,41 @@
+version: '3.9'
+
+services:
+  backend:
+    build: .
+    container_name: weather-app-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - MONGODB_URI=mongodb://mongo:27017/weather-db
+      - CACHE_TTL=600
+      - WEATHERAPI_KEY=${WEATHERAPI_KEY}
+      - AQI_API_KEY=${AQI_API_KEY}
+      - GOOGLE_MAPS_API_KEY=${GOOGLE_MAPS_API_KEY}
+    depends_on:
+      - mongo
+    restart: unless-stopped
+    networks:
+      - weather-network
+
+  mongo:
+    image: mongo:7
+    container_name: weather-app-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_DATABASE=weather-db
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - weather-network
+    restart: unless-stopped
+
+volumes:
+  mongo-data:
+
+networks:
+  weather-network:
+    driver: bridge

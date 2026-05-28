@@ -297,6 +297,84 @@ Import this into Thunder Client in VS Code for quick API testing.
 
 ---
 
+## Docker Setup
+
+Build and run the entire stack with Docker Compose:
+
+```bash
+docker-compose up --build
+```
+
+This starts both the backend and MongoDB services.
+
+Stop the stack:
+
+```bash
+docker-compose down
+```
+
+The backend runs on `http://localhost:3000` and MongoDB on `mongodb://localhost:27017`.
+
+---
+
+## Testing
+
+Run the automated test suite:
+
+```bash
+npm test
+```
+
+Watch mode (re-run tests on file changes):
+
+```bash
+npm run test:watch
+```
+
+Generate coverage report:
+
+```bash
+npm run test:coverage
+```
+
+Test coverage includes:
+- Health endpoint functionality
+- Metrics endpoint validation
+- Weather API CRUD operations
+- Filtering and pagination
+- Error handling
+
+---
+
+## Metrics Endpoint
+
+Get application metrics:
+
+```http
+GET /metrics
+```
+
+Response includes cache statistics, process uptime, and memory usage.
+
+---
+
+## Enhanced Health Endpoint
+
+Get detailed health status:
+
+```http
+GET /health
+```
+
+Response now includes:
+- Application uptime
+- Environment (development/production)
+- Database connection status
+- Cache status
+- Memory usage (RSS, heap, etc.)
+
+---
+
 ## Response Format
 
 Successful responses:
@@ -337,11 +415,10 @@ Error responses:
 Potential future enhancements:
 - JWT authentication
 - Redis distributed caching
-- Docker containerization
-- automated unit/integration testing
-- historical weather support
-- webhook alerts for extreme weather conditions
+- Historical weather support
+- Webhook alerts for extreme weather conditions
 - API versioning
+- GraphQL endpoint
 
 ---
 

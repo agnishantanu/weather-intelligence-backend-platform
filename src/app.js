@@ -8,6 +8,12 @@ const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 const weatherRoutes = require('./routes/weatherRoutes');
 const exportRoutes = require('./routes/exportRoutes');
+const {
+  getApplicationMetrics,
+  getCacheStats,
+  getDatabaseStatus,
+} = require('./services/metricsService');
+const mongoose = require('mongoose');
 
 const app = express();
 
@@ -25,12 +31,37 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
 
 // ─── Health Check ────────────────────────────────────────
 app.get('/health', (_req, res) => {
+  const metrics = getApplicationMetrics();
+  const isDBConnected = getDatabaseStatus() === 'connected';
+
   res.json({
     success: true,
-    message: 'Weather Intelligence Platform is running.',
+    message: 'Weather Intelligence Platform is healthy.',
     data: {
-      uptime: `${Math.floor(process.uptime())}s`,
+      uptime: metrics.uptime,
       timestamp: new Date().toISOString(),
+      environment: process.env.NODE_ENV || 'development',
+      database: getDatabaseStatus(),
+      cache: 'active',
+      memoryUsage: metrics.memoryUsage,
+    },
+  });
+});
+
+// ─── Metrics Endpoint ────────────────────────────────────
+app.get('/metrics', (_req, res) => {
+  const metrics = getApplicationMetrics();
+  const cacheStats = getCacheStats();
+
+  res.json({
+    success: true,
+    message: 'Application metrics retrieved successfully.',
+    data: {
+      cacheStats,
+      process: {
+        uptime: metrics.uptime,
+        memoryUsage: metrics.memoryUsage,
+      },
     },
   });
 });
